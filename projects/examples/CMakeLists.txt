@@ -535,7 +535,7 @@ add_executable             (07.22 source/07.22.cpp)
 
 target_compile_options     (07.22 PRIVATE -O0)
 
-target_link_libraries      (07.22 PRIVATE GTest::gtest)
+target_link_libraries      (07.22 PRIVATE GTest::gtest_main)
 
 ################################################################################################
 

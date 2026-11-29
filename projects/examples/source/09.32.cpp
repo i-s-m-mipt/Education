@@ -7,10 +7,6 @@
 // content : Heap-Based Free List Allocators (B)
 //
 // content : Memory Fragmentation Policies
-//
-// content : Wrapper std::pair
-//
-// content : Function std::make_pair
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -254,35 +250,35 @@ void test_v1(benchmark::State & state)
 
     std::default_random_engine engine;
 
-    std::vector < std::pair < void *, std::size_t > > vector(kb);
+    std::vector < std::pair < void *, std::size_t > > pairs(kb);
 
     for (auto element : state)
     {
         for (auto i = 0uz; i < kb; ++i)
         {
-            vector[i].second = distribution(engine) * mb;
+            pairs[i].second = distribution(engine) * mb;
 
-            vector[i].first  = operator new(vector[i].second);
+            pairs[i].first  = operator new(pairs[i].second);
         }
 
         for (auto i = 0uz; i < kb; i += 32)
         {
-            operator delete(vector[i].first, vector[i].second);
+            operator delete(pairs[i].first, pairs[i].second);
         }
 
         for (auto i = 0uz; i < kb; i += 32)
         {
-            vector[i].second = distribution(engine) * mb;
+            pairs[i].second = distribution(engine) * mb;
 
-            vector[i].first  = operator new(vector[i].second);
+            pairs[i].first  = operator new(pairs[i].second);
         }
 
         for (auto i = 0uz; i < kb; ++i)
         {
-            operator delete(vector[i].first, vector[i].second);
+            operator delete(pairs[i].first, pairs[i].second);
         }
 
-        benchmark::DoNotOptimize(vector);
+        benchmark::DoNotOptimize(pairs);
     }
 }
 

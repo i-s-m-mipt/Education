@@ -30,7 +30,7 @@
 //
 // content : First In First Out (FIFO) Algorithm
 //
-// content : Tools cpupower, uname, setarch, taskset and chrt
+// content : Tools cpupower, uname, setarch, taskset, nproc and chrt
 
 /////////////////////////////////////////////////////////////////////////////////////////
 
@@ -38,7 +38,7 @@
 //
 // support : sudo setarch $(uname --machine) --addr-no-randomize ./07.23
 //
-// support : sudo taskset --cpu-list 0 ./07.23
+// support : sudo taskset --cpu-list $(($(nproc) - 1)) ./07.23
 //
 // support : sudo chrt --fifo 99 ./07.23
 
@@ -46,7 +46,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <exception>
 #include <numeric>
 #include <stdexcept>
 #include <vector>
