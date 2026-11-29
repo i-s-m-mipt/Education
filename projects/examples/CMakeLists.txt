@@ -481,7 +481,7 @@ target_link_libraries      (06.17 PRIVATE Boost::headers Boost::filesystem)
 
 add_executable             (07.13 source/07.13.cpp)
 
-target_compile_options     (07.13 PRIVATE -O0 -g)
+target_compile_options     (07.13 PRIVATE -O0 -fno-omit-frame-pointer -g)
 
 target_link_libraries      (07.13 PRIVATE stdc++exp)
 
@@ -489,13 +489,13 @@ target_link_libraries      (07.13 PRIVATE stdc++exp)
 
 add_executable             (07.14 source/07.14.cpp)
 
-target_compile_options     (07.14 PRIVATE -O0 -ggdb)
+target_compile_options     (07.14 PRIVATE -O0 -fno-omit-frame-pointer -ggdb)
 
 ################################################################################################
 
 add_executable             (07.15.01 source/07.15.cpp)
 
-target_compile_options     (07.15.01 PRIVATE -O0 -g -fsanitize=address)
+target_compile_options     (07.15.01 PRIVATE -O0 -fno-omit-frame-pointer -g -fsanitize=address)
 
 target_link_options        (07.15.01 PRIVATE -fsanitize=address)
 
@@ -503,7 +503,7 @@ target_link_options        (07.15.01 PRIVATE -fsanitize=address)
 
 add_executable             (07.15.02 source/07.15.cpp)
 
-target_compile_options     (07.15.02 PRIVATE -O0)
+target_compile_options     (07.15.02 PRIVATE -O0 -fno-omit-frame-pointer)
 
 ################################################################################################
 
@@ -685,13 +685,13 @@ endforeach()
 
 add_executable             (07.16 source/07.16.cpp)
 
-target_compile_options     (07.16 PRIVATE -O3 -g)
+target_compile_options     (07.16 PRIVATE -O3 -fno-omit-frame-pointer -g)
 
 ################################################################################################
 
 add_executable             (07.17 source/07.17.cpp)
 
-target_compile_options     (07.17 PRIVATE -O3 -g)
+target_compile_options     (07.17 PRIVATE -O3 -fno-omit-frame-pointer -g)
 
 ################################################################################################
 

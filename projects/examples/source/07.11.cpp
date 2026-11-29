@@ -1,8 +1,8 @@
-//////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////
 
 // chapter : Debugging and Profiling Tools
 
-//////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////
 
 // content : Exception Safety Guarantees
 //
@@ -10,26 +10,27 @@
 //
 // content : Function Try Blocks
 //
+// content : Exception std::runtime_error
+//
 // content : Non-Throwing Functions
 //
 // content : Function Specifier noexcept
-//
-// content : Function std::uncaught_exceptions
 //
 // content : Operator noexcept
 //
 // content : Function std::empty
 
-//////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////
 
 #include <cassert>
+#include <exception>
+#include <iostream>
 #include <print>
 #include <stdexcept>
 #include <type_traits>
-#include <utility>
 #include <vector>
 
-//////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////
 
 class Entity
 {
@@ -42,28 +43,25 @@ public :
             throw std::runtime_error("error");
         }
     }
-    catch (...)
+    catch (std::exception const & exception)
     {
-        uninitialize();
+        std::cerr << "Entity::Entity : " << exception.what() << '\n';
+
+        throw;
     }
 
-//  ---------------------------------------------
+//  -----------------------------------------------------------------
 
    ~Entity() noexcept
     {
-        assert(std::uncaught_exceptions() >= 0);
-
-        uninitialize();
+        try
+        {
+            std::print("Entity::~Entity\n");
+        }
+        catch (...) {}
     }
 
-//  ---------------------------------------------
-
-    void swap(Entity & other) noexcept
-    {
-        std::swap(m_x, other.m_x);
-    }
-
-//  ---------------------------------------------
+//  -----------------------------------------------------------------
 
     auto get() const noexcept
     {
@@ -72,28 +70,17 @@ public :
 
 private :
 
-    void uninitialize() const noexcept
-    {
-        try
-        {
-            std::print("Entity::uninitialize\n");
-        }
-        catch (...) {}
-    }
-
-//  ---------------------------------------------
-
     int m_x = 0;
 };
 
-//////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////
 
 void test_v1()
 {
     std::print("test_v1\n");
 }
 
-//////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////
 
 void test_v2() // support : https://compiler-explorer.com
 {
@@ -102,7 +89,7 @@ void test_v2() // support : https://compiler-explorer.com
     Entity entity_2(2); test_v1();
 }
 
-//////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////
 
 void test_v3() noexcept // support : https://compiler-explorer.com
 {
@@ -111,17 +98,13 @@ void test_v3() noexcept // support : https://compiler-explorer.com
     Entity entity_2(2); test_v1();
 }
 
-//////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////
 
 int main()
 {
     Entity entity_1(1);
 
     Entity entity_2(2);
-
-//  ----------------------------------------------------------
-
-    entity_1.swap(entity_2);
 
 //  ----------------------------------------------------------
 
@@ -138,4 +121,4 @@ int main()
     assert(std::empty(std::vector < int > ()));
 }
 
-//////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////

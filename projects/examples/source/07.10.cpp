@@ -8,13 +8,15 @@
 //
 // content : Zero-Overhead Principle
 //
-// content : Statement throw
+// content : Expression throw
 //
 // content : User-Defined Exceptions
 //
 // content : Exception std::exception
 //
 // content : Attribute [[noreturn]]
+//
+// content : Dead Code Elimination
 //
 // content : Stack Unwinding
 //
@@ -24,7 +26,7 @@
 //
 // content : Rethrowing Exceptions
 //
-// content : Exception std::runtime_error
+// content : Slicing Objects
 //
 // content : Catch-All Handlers
 //
@@ -39,7 +41,6 @@
 #include <exception>
 #include <iostream>
 #include <print>
-#include <stdexcept>
 #include <vector>
 
 //////////////////////////////////////////////////////////////
@@ -83,7 +84,7 @@ private :
 
 //////////////////////////////////////////////////////////////
 
-void test_v2()
+[[noreturn]] void test_v2()
 {
     std::print("test_v2\n");
 
@@ -91,11 +92,11 @@ void test_v2()
     {
         test_v1();
     }
-    catch (Exception const & exception)
+    catch (std::exception const & exception)
     {
         std::cerr << "test_v2 : " << exception.what() << '\n';
 
-    //  throw exception; // error
+    //  throw exception; // bad
 
         throw;
     }
@@ -105,22 +106,9 @@ void test_v2()
 
 //////////////////////////////////////////////////////////////
 
-void test_v3()
+[[noreturn]] void test_v3()
 {
-    std::print("test_v3\n");
-
-    try
-    {
-        test_v2();
-    }
-    catch (std::exception const & exception)
-    {
-        std::cerr << "test_v3 : " << exception.what() << '\n';
-
-        throw std::runtime_error("error");
-    }
-
-    std::print("test_v3\n");
+    test_v2();
 }
 
 //////////////////////////////////////////////////////////////
@@ -131,7 +119,7 @@ int main()
     {
         test_v3();
     }
-    catch (std::runtime_error const & exception)
+    catch (Exception const & exception)
     {
         std::cerr << "main : " << exception.what() << '\n';
     }
@@ -139,7 +127,7 @@ int main()
     {
         std::cerr << "main : " << exception.what() << '\n';
     }
-//  catch (std::runtime_error const & exception) // error
+//  catch (Exception const & exception) // error
 //  {
 //      std::cerr << "main : " << exception.what() << '\n';
 //  }

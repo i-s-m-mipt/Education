@@ -9,6 +9,8 @@
 // content : Backtracing
 //
 // content : Helper std::stacktrace
+//
+// content : Options -fno-omit-frame-pointer and -g
 
 ///////////////////////////////////////////////////////////////
 

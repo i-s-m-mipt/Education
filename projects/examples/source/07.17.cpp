@@ -6,9 +6,11 @@
 
 // content : Profiling
 //
-// content : Statistical Counters
+// content : Performance Monitoring Unit (PMU)
 //
-// content : Hardware Events
+// content : Runtime Hotspots
+//
+// content : Hardware and Software Events
 //
 // content : Tools perf and objdump
 
