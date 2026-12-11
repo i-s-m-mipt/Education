@@ -16,6 +16,8 @@
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
 
+// support : sudo perf stat ./07.17
+//
 // support : sudo perf record --event cycles --count 1000 ./07.17
 //
 // support : sudo perf annotate --objdump="objdump --disassembler-options intel" > 07.17.asm

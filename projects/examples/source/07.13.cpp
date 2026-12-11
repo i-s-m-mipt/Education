@@ -20,7 +20,7 @@
 
 ///////////////////////////////////////////////////////////////
 
-void test_v1()
+void test_v1() // support : https://compiler-explorer.com
 {
     for (auto const & entry : std::stacktrace::current())
     {

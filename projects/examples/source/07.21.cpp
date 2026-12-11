@@ -164,6 +164,24 @@ class Fixture
 {
 public :
 
+    Fixture() : vector(5, 1) {}
+
+//  ------------------------------------------
+
+   ~Fixture()
+    {
+        vector.clear();
+    }
+
+//  ------------------------------------------
+
+    void test(std::size_t size) const
+    {
+        BOOST_TEST(std::size(vector) == size);
+    }
+
+//  ------------------------------------------
+
     std::vector < int > vector;
 };
 
@@ -171,9 +189,9 @@ public :
 
 BOOST_FIXTURE_TEST_CASE(Test_v5, Fixture)
 {
-    vector.push_back(1); BOOST_TEST(std::size(vector) == 1);
+    vector.push_back(1); test(6);
 
-    vector.push_back(1); BOOST_TEST(std::size(vector) == 2);
+    vector.push_back(1); test(7);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////

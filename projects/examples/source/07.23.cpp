@@ -30,6 +30,8 @@
 //
 // content : First In First Out (FIFO) Algorithm
 //
+// content : Round Robin (RR) Algorithm
+//
 // content : Tools cpupower, uname, setarch, taskset, nproc and chrt
 
 /////////////////////////////////////////////////////////////////////////////////////////

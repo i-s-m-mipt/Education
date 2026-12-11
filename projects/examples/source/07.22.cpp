@@ -178,6 +178,24 @@ class Fixture : public testing::Test
 {
 public :
 
+    Fixture() : vector(5, 1) {}
+
+//  ---------------------------------------
+
+   ~Fixture()
+    {
+        vector.clear();
+    }
+
+//  ---------------------------------------
+
+    void test(std::size_t size) const
+    {
+        EXPECT_EQ(std::size(vector), size);
+    }
+
+//  ---------------------------------------
+
     std::vector < int > vector;
 };
 
@@ -185,9 +203,9 @@ public :
 
 TEST_F(Fixture, Test_v5)
 {
-    vector.push_back(1); EXPECT_EQ(std::size(vector), 1);
+    vector.push_back(1); test(6);
 
-    vector.push_back(1); EXPECT_EQ(std::size(vector), 2);
+    vector.push_back(1); test(7);
 }
 
 /////////////////////////////////////////////////////////////////////////////////
